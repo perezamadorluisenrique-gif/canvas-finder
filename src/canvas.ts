@@ -1,4 +1,5 @@
 // Reads the JSON of a .canvas file into plain entries. Pure.
+import { t } from './i18n.ts';
 
 export type NodeKind = 'text' | 'file' | 'link' | 'group';
 
@@ -52,22 +53,22 @@ export function parseCanvas(json: string): CanvasEntry[] {
     switch (raw.type) {
       case 'text': {
         const text = str(raw.text);
-        out.push({ id, kind: 'text', title: firstLine(text) || '(empty card)', body: text });
+        out.push({ id, kind: 'text', title: firstLine(text) || t('title.emptyCard'), body: text });
         break;
       }
       case 'file': {
         const file = str(raw.file);
-        out.push({ id, kind: 'file', title: baseName(file) || '(file)', body: `${file} ${str(raw.subpath)}`, file });
+        out.push({ id, kind: 'file', title: baseName(file) || t('title.file'), body: `${file} ${str(raw.subpath)}`, file });
         break;
       }
       case 'link': {
         const url = str(raw.url);
-        out.push({ id, kind: 'link', title: url || '(link)', body: url });
+        out.push({ id, kind: 'link', title: url || t('title.link'), body: url });
         break;
       }
       case 'group': {
         const label = str(raw.label);
-        out.push({ id, kind: 'group', title: label || '(unnamed group)', body: label });
+        out.push({ id, kind: 'group', title: label || t('title.unnamedGroup'), body: label });
         break;
       }
       default:

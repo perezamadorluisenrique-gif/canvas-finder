@@ -3,6 +3,7 @@ import type { App, TFile, View, WorkspaceLeaf } from 'obsidian';
 
 import { parseCanvas, withContent } from './src/canvas.ts';
 import type { CanvasEntry } from './src/canvas.ts';
+import { t } from './src/i18n.ts';
 import { rank, snippet } from './src/search.ts';
 import type { Hit } from './src/search.ts';
 
@@ -33,7 +34,7 @@ interface Located extends CanvasEntry {
   canvas: TFile;
 }
 
-const ICONS: Record<CanvasEntry['kind'], string> = { text: 'Card', file: 'File', link: 'Link', group: 'Group' };
+const kindLabel = (kind: CanvasEntry['kind']): string => t(`kind.${kind}`);
 
 class CanvasSuggestModal extends SuggestModal<Hit & { located: Located }> {
   constructor(
@@ -43,8 +44,8 @@ class CanvasSuggestModal extends SuggestModal<Hit & { located: Located }> {
     private readonly onChoose: (entry: Located) => void,
   ) {
     super(app);
-    this.setPlaceholder('Search cards, files, links and groups');
-    this.emptyStateText = 'No match on the canvas.';
+    this.setPlaceholder(t('picker.placeholder'));
+    this.emptyStateText = t('picker.empty');
   }
 
   getSuggestions(query: string) {
@@ -60,7 +61,7 @@ class CanvasSuggestModal extends SuggestModal<Hit & { located: Located }> {
     el.createDiv({ text: entry.title, cls: 'cf-title' });
     const query = this.inputEl.value;
     const detail = entry.kind === 'text' || entry.kind === 'file' ? snippet(entry.body, query) : '';
-    const meta = [ICONS[entry.kind], this.showCanvasName ? located.canvas.basename : '', entry.kind === 'text' ? detail : ''].filter(Boolean);
+    const meta = [kindLabel(entry.kind), this.showCanvasName ? located.canvas.basename : '', entry.kind === 'text' ? detail : ''].filter(Boolean);
     el.createDiv({ text: meta.join(' · '), cls: 'cf-detail' });
     if (entry.kind === 'file' && detail) el.createDiv({ text: detail, cls: 'cf-detail' });
   }
@@ -74,7 +75,7 @@ export default class CanvasFinderPlugin extends Plugin {
   onload() {
     this.addCommand({
       id: 'find-in-canvas',
-      name: 'Find in this canvas',
+      name: t('command.findInCanvas'),
       icon: 'search',
       checkCallback: (checking) => {
         const view = this.app.workspace.getActiveViewOfType(ItemView);
@@ -86,7 +87,7 @@ export default class CanvasFinderPlugin extends Plugin {
 
     this.addCommand({
       id: 'find-in-all-canvases',
-      name: 'Find in all canvases',
+      name: t('command.findInAll'),
       icon: 'layout-dashboard',
       callback: () => void this.find(this.app.vault.getFiles().filter((f) => f.extension === 'canvas')),
     });
@@ -94,7 +95,7 @@ export default class CanvasFinderPlugin extends Plugin {
 
   private async find(files: TFile[], liveData?: string) {
     if (files.length === 0) {
-      new Notice('There are no canvases in this vault.');
+      new Notice(t('notice.noCanvases'));
       return;
     }
     const entries: Located[] = [];
@@ -110,7 +111,7 @@ export default class CanvasFinderPlugin extends Plugin {
       }
     }
     if (entries.length === 0) {
-      new Notice('Nothing to search yet: no cards found.');
+      new Notice(t('notice.noCards'));
       return;
     }
     new CanvasSuggestModal(this.app, entries, files.length > 1, (entry) => void this.reveal(entry)).open();
@@ -135,6 +136,6 @@ export default class CanvasFinderPlugin extends Plugin {
       }
       await new Promise<void>((resolve) => window.setTimeout(resolve, 100));
     }
-    new Notice('Opened the canvas, but could not find that card on it.');
+    new Notice(t('notice.cardNotFound'));
   }
 }

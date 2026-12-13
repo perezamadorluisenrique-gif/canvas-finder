@@ -4,6 +4,8 @@ Fuzzy-search the cards and files on a canvas and jump straight to the match.
 
 ![The Find in this canvas box over a canvas, with the Roadmap card found by typing beta](https://raw.githubusercontent.com/perezamadorluisenrique-gif/canvas-finder/main/docs/screenshot.png)
 
+**Interface languages:** English, 简体中文, 日本語, 한국어, Español, Deutsch, Français, Português (Brasil) and Русский, following Obsidian's language setting. A translation that reads wrong? [Open an issue](https://github.com/perezamadorluisenrique-gif/canvas-finder/issues/new/choose) with the text and what it should say.
+
 ## Why this one
 
 - **Searches what is on the cards.** Text cards, the notes behind file cards, link URLs and group names.

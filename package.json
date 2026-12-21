@@ -1,6 +1,6 @@
 {
   "name": "canvas-finder",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Canvas Finder for Obsidian - Fuzzy-search the cards and files on a canvas and jump straight to the match.",
   "main": "main.js",
   "scripts": {

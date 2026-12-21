@@ -1,7 +1,7 @@
 {
   "id": "canvas-finder",
   "name": "Canvas Finder",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "minAppVersion": "1.7.2",
   "description": "Fuzzy-search the cards and files on a canvas and jump straight to the match.",
   "author": "Siulved54",

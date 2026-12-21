@@ -1,4 +1,4 @@
-import { ItemView, Notice, Plugin, SuggestModal } from 'obsidian';
+import { ItemView, Notice, Plugin, PluginSettingTab, Setting, SuggestModal } from 'obsidian';
 import type { App, TFile, View, WorkspaceLeaf } from 'obsidian';
 
 import { parseCanvas, withContent } from './src/canvas.ts';
@@ -6,6 +6,7 @@ import type { CanvasEntry } from './src/canvas.ts';
 import { t } from './src/i18n.ts';
 import { rank, snippet } from './src/search.ts';
 import type { Hit } from './src/search.ts';
+import { renderMore } from './src/more-link.ts';
 
 /** Characters read from a file card; enough to search, cheap to hold. */
 const FILE_TEXT_LIMIT = 20000;
@@ -71,8 +72,17 @@ class CanvasSuggestModal extends SuggestModal<Hit & { located: Located }> {
   }
 }
 
+/** Settings tab: only the "More plugins" block, since this plugin has no options. */
+class MoreSettingTab extends PluginSettingTab {
+  display(): void {
+    this.containerEl.empty();
+    renderMore(this.containerEl, (el) => new Setting(el));
+  }
+}
+
 export default class CanvasFinderPlugin extends Plugin {
   onload() {
+    this.addSettingTab(new MoreSettingTab(this.app, this));
     this.addCommand({
       id: 'find-in-canvas',
       name: t('command.findInCanvas'),
